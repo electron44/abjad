@@ -370,5 +370,19 @@ const a0_0x3f50c9=a0_0x332b;(function(_0x1e5c7b,_0x38476a){const _0xfa50c8=a0_0x
   document.addEventListener('keydown',function(e){if(e.key==='Enter')run();});
 })();
   </script>
+  <script>
+  (function(){
+    const arabicOnly = /[^؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿\s]/g;
+    document.querySelectorAll('#f-nom, #f-mere').forEach(function(input){
+      input.addEventListener('input', function(){
+        const pos = this.selectionStart;
+        const before = this.value.length;
+        this.value = this.value.replace(arabicOnly, '');
+        const diff = before - this.value.length;
+        this.setSelectionRange(pos - diff, pos - diff);
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
